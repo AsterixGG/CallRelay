@@ -1,0 +1,6 @@
+{
+  "name": "CallRelay",
+  "description": "Offline local-network and multi-hop Bluetooth name-call alert relay for headphones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
