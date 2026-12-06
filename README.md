@@ -30,7 +30,7 @@ Hi! I'm a 14-year-old developer trying to build tools that people actually need.
 3. Tap the downloaded APK file in your browser or file manager if prompted, and follow the on-screen instructions to complete installation on Android 11+.
 
 ## 🌐 Community & Support
-* **Instagram:** @anurag.zhq
+* **Instagram:** https://www.instagram.com/anurag.zhq/
 * **Discord:** Coming soon!
 
 ## 📜 License
