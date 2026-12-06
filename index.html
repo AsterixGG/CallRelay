@@ -3,23 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CallRelay — Offline Local Call & Voice Routing</title>
+    <title>CallRelay — Secure Local Mesh & Audio Relaying</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #050505;
-            --card-bg: #121212;
-            --accent: #00ff88;
-            --accent-glow: rgba(0, 255, 136, 0.2);
-            --text-main: #f1f1f1;
-            --text-muted: #a0a0a0;
-            --border: #222222;
+            --bg-color: #050507;
+            --surface-color: #121216;
+            --surface-border: #22222c;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.3);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-radius: 16px;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         body {
@@ -29,162 +33,285 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            padding: 2rem 1rem;
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 800px;
+        /* Glow Backdrop Effects */
+        .glow-sphere {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, rgba(0,0,0,0) 70%);
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+            filter: blur(60px);
+        }
+
+        header {
             width: 100%;
+            max-width: 1100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .hero {
+            max-width: 800px;
             text-align: center;
-            margin: auto;
+            padding: 60px 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
         }
 
         .badge {
-            display: inline-block;
-            background: rgba(0, 255, 136, 0.1);
-            color: var(--accent);
-            padding: 0.4rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 6px 14px;
             border-radius: 50px;
             font-size: 0.85rem;
             font-weight: 600;
-            margin-bottom: 1.5rem;
-            border: 1px solid rgba(0, 255, 136, 0.3);
         }
 
         h1 {
-            font-size: 3rem;
+            font-size: clamp(2.5rem, 5vw, 4rem);
             font-weight: 800;
-            margin-bottom: 1rem;
-            letter-spacing: -1px;
-            background: linear-gradient(135deg, #fff 30%, var(--accent));
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, #60a5fa, #2563eb);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         p.subtitle {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: var(--text-muted);
-            margin-bottom: 2.5rem;
+            max-width: 600px;
             line-height: 1.6;
+        }
+
+        .download-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--surface-color);
+            color: var(--text-main);
+            border: 1px solid var(--surface-border);
+        }
+
+        .btn-secondary:hover {
+            background: #1a1a22;
+            border-color: #333342;
+        }
+
+        .downloads-section {
+            max-width: 1050px;
+            width: 100%;
+            padding: 20px 20px 40px;
+            text-align: center;
+        }
+
+        .downloads-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 24px;
         }
 
         .downloads-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
-
-        @media (max-width: 600px) {
-            .downloads-grid {
-                grid-template-columns: 1fr;
-            }
-            h1 { font-size: 2.2rem; }
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
         }
 
         .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2rem;
-            text-align: left;
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--accent-radius);
+            padding: 28px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            gap: 14px;
+            text-align: left;
+            transition: border-color 0.2s;
         }
 
         .card:hover {
-            border-color: var(--accent);
-            transform: translateY(-3px);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(59, 130, 246, 0.08);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
         }
 
         .card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            color: #fff;
+            font-size: 1.25rem;
+            font-weight: 700;
         }
 
         .card p {
-            font-size: 0.9rem;
             color: var(--text-muted);
-            margin-bottom: 1.5rem;
-            line-height: 1.4;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex-grow: 1;
         }
 
-        .btn {
-            display: inline-block;
-            background: var(--accent);
-            color: #000;
-            font-weight: 700;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            text-align: center;
-            transition: box-shadow 0.2s ease;
-            box-shadow: 0 4px 20px var(--accent-glow);
-        }
-
-        .btn:hover {
-            box-shadow: 0 6px 25px rgba(0, 255, 136, 0.4);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            box-shadow: none;
-        }
-
-        .btn-outline:hover {
-            border-color: var(--text-main);
-            box-shadow: none;
+        .features-grid {
+            max-width: 1050px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px 20px 80px;
         }
 
         footer {
-            margin-top: 3rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
+            width: 100%;
+            border-top: 1px solid var(--surface-border);
+            padding: 30px 20px;
             text-align: center;
-        }
-
-        footer a {
-            color: var(--accent);
-            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: auto;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="badge">v1.0.0 Stable Release</div>
-        <h1>CallRelay</h1>
-        <p class="subtitle">Secure, offline-first local call routing and voice command utility for Android. Built for modern daily drivers and optimized for vintage hardware.</p>
+    <div class="glow-sphere"></div>
 
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+            CallRelay
+        </div>
+        <a href="https://github.com/AsterixGG/CallRelay" target="_blank" class="btn btn-secondary" style="padding: 10px 18px; font-size: 0.9rem;">
+            <i class="fa-brands fa-github"></i> GitHub
+        </a>
+    </header>
+
+    <main class="hero">
+        <div class="badge"><i class="fa-solid fa-circle-check"></i> 100% Mesh & Household PIN Compatible</div>
+        <h1>Seamless Control, <span>Zero Cloud Required.</span></h1>
+        <p class="subtitle">CallRelay and CallRelay Lite share the same powerful technology and core protocol. Choose the version that fits your hardware best!</p>
+        
+        <div class="download-actions">
+            <a href="#downloads" class="btn btn-primary">
+                <i class="fa-solid fa-download"></i> Choose Version
+            </a>
+            <a href="https://github.com/AsterixGG/CallRelay" target="_blank" class="btn btn-secondary">
+                <i class="fa-solid fa-code"></i> Source Code
+            </a>
+        </div>
+    </main>
+
+    <section class="downloads-section" id="downloads">
+        <h2>Download CallRelay</h2>
         <div class="downloads-grid">
-            <!-- Standard Voice Version -->
+            <!-- Standard Version Card -->
             <div class="card">
-                <div>
-                    <h3>CallRelay-Voice</h3>
-                    <p>Standard build featuring local Vosk Hindi speech recognition, microphone triggers, and full network features for modern devices.</p>
-                </div>
-                <a href="YOUR_GITHUB_RELEASE_LINK_VOICE_APK" class="btn">Download APK</a>
+                <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>CallRelay (Standard)</h3>
+                <p>The standard build for modern devices with full features and capabilities.</p>
+                <a href="https://github.com/AsterixGG/CallRelay/releases/download/V1.0.0/CallRelay_VER1.0.0.apk" class="btn btn-primary" style="justify-content: center; margin-top: 10px;">
+                    <i class="fa-solid fa-download"></i> Download v1.0.0 APK
+                </a>
             </div>
 
-            <!-- Lite Version -->
+            <!-- Lite Version Card -->
             <div class="card">
-                <div>
-                    <h3>CallRelay-Lite</h3>
-                    <p>Ultra-lightweight build engineered specifically for legacy drawer phones (Android 4.1–6.0). Strips out heavy AI assets for a streamlined ring utility.</p>
-                </div>
-                <a href="YOUR_GITHUB_RELEASE_LINK_LITE_APK" class="btn btn-outline">Download Lite APK</a>
+                <div class="card-icon"><i class="fa-solid fa-feather"></i></div>
+                <h3>CallRelay Lite</h3>
+                <p>Specially made and optimized for older, legacy devices (after testing feedback from the family!). Fully compatible with the standard network.</p>
+                <a href="https://github.com/AsterixGG/CallRelay/releases/download/V1.0.1-Lite/CallRelay_Lite_VERSON1.0.1.apk" class="btn btn-primary" style="justify-content: center; margin-top: 10px;">
+                    <i class="fa-solid fa-download"></i> Download v1.0.1 Lite APK
+                </a>
             </div>
+        </div>
+    </section>
+
+    <div class="features-grid">
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+            <h3>Lightning Fast Mesh</h3>
+            <p>Connect devices over local networks instantly using bulletproof BLE mesh technology designed for reliability.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Secure Household PIN</h3>
+            <p>Keep your network private. Authorize peers easily with robust household password handshakes before any action command goes through.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+            <h3>Built for All Devices</h3>
+            <p>Whether you choose Standard or Lite, both variants maintain 100% protocol compatibility across your local network.</p>
         </div>
     </div>
 
     <footer>
-        <p>Created by Anurag. Open source on <a href="https://github.com/ANURAG-DHAKAL" target="_blank">GitHub</a>.</p>
+        <p>&copy; 2026 CallRelay Project. Open-source under MIT License.</p>
     </footer>
 
 </body>
